@@ -3,9 +3,9 @@
 **Fiktive Wetterwelt.** Sämtliche Wetterdaten, Modellläufe, Warnungen und Medienmeldungen sind synthetisch und keine realen oder amtlichen Informationen.
 
 ## Start
-Statische Web-App ohne Build-Schritt. Repository auf einem statischen HTTPS-Webserver (z. B. Cloudflare Pages) bereitstellen; Ausgabeordner ist das Repository-Wurzelverzeichnis. Lokal etwa mit `python -m http.server 8000` starten und http://localhost:8000 öffnen. Die HTML-Datei nicht per file:// öffnen, da ES-Module HTTP benötigen. Internetzugriff wird für Leaflet und CARTO-Kartenkacheln benötigt. Bei Kartenstartfehler bleibt die Zeitsteuerung verwendbar.
+In SPCK das Repository `https://github.com/colinheinz07-spec/Unwettersimulator.git` klonen, `index.html` öffnen und Preview/Run starten. Kein Build, keine Serverprozesse oder Cloudflare nötig. Normale Karte verwendet Leaflet und CARTO; wenn die Bibliothek nicht geladen wird, gibt es eine vereinfachte lokale Karte. Alternativ lokal über `python -m http.server 8000` aufrufen. GitHub Pages ist optional und nicht eingerichtet.
 
-## Funktionsumfang v0.1
+## Funktionsumfang v0.2
 - Interaktive Grundkarte, Europa/Deutschland/West, Zoom und Kartenpunktanalyse.
 - Synthetisches Radar mit unregelmäßigen kleinen Niederschlagskernen und 40-Minuten-Zugbahnen.
 - Zellwachstum, Energie-/Feuchtezufuhr, Hagel- und Böenpotenzial, vereinfachte Zellteilung, Cold Pools und Neubildung.
@@ -13,6 +13,11 @@ Statische Web-App ohne Build-Schritt. Repository auf einem statischen HTTPS-Webs
 - Zeitachse in 5-Minuten-Schritten, Wiedergabe, Rückspulen und alternative Verläufe durch Änderungen; maximal 289 gespeicherte Zeitschritte.
 - Drei synthetische Modellvarianten mit 6 Stunden Horizont, automatisch stündlich oder manuell aktualisierbar. Keine Vorhersage aus dem gespeicherten zukünftigen Verlauf.
 - Automatische regionale Warnstatuswechsel, redaktionelle Meldungen und abstrakter Aufmerksamkeitsindex der Bevölkerung. Keine externen Meldungen, keine echten Bevölkerungsdaten.
+
+- Startuhrzeit, Extremwetter-Preset, +15 Minuten und +6 Stunden.
+- Lokales Speichern/Laden des aktuellen Simulationsstands (nicht der gesamten Zeitachse).
+- Archiv der letzten zwölf Modellläufe mit regionalen Spitzenwerten für Hagel, Böen und Regen.
+- Filter für Nachrichten und zusätzliche fiktive Veranstalter-/Bevölkerungsschutzreaktionen.
 
 ## Architektur
 - `src/engine.js`: deterministische regelbasierte Wetterentwicklung, Prognosen und Reaktionen.
